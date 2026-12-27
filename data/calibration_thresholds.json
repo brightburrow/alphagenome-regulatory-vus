@@ -1,0 +1,250 @@
+{
+  "ClinVar_1A_Promoter_Enhancer_v2": {
+    "AG2_v2_RNA_SEQ_gene": {
+      "thr_95sp": 0.0985,
+      "sens_95sp": 0.7541,
+      "auroc": 0.9355
+    },
+    "AG2_v2_CAGE": {
+      "thr_95sp": 0.1946,
+      "sens_95sp": 0.6557,
+      "auroc": 0.9099
+    },
+    "AG2_v2_CHIP_HISTONE": {
+      "thr_95sp": 0.1507,
+      "sens_95sp": 0.6721,
+      "auroc": 0.9054
+    },
+    "AG2_v2_CHIP_TF": {
+      "thr_95sp": 0.314,
+      "sens_95sp": 0.541,
+      "auroc": 0.8658
+    },
+    "AG2_v2_ATAC": {
+      "thr_95sp": 0.1287,
+      "sens_95sp": 0.5246,
+      "auroc": 0.8568
+    },
+    "AG2_v2_DNASE": {
+      "thr_95sp": 0.1866,
+      "sens_95sp": 0.4918,
+      "auroc": 0.7766
+    },
+    "AG2_v2_POLYADENYLATION": {
+      "thr_95sp": 0.0288,
+      "sens_95sp": 0.4918,
+      "auroc": 0.6656
+    },
+    "AG2_v2_METHYLATION": {
+      "thr_95sp": 0.2897,
+      "sens_95sp": 0.4262,
+      "auroc": 0.7375
+    },
+    "AG2_v2_SPLICE_SITES": {
+      "thr_95sp": 0.0484,
+      "sens_95sp": 0.3934,
+      "auroc": 0.6642
+    },
+    "Atlas_AVI_Phred": {
+      "thr_95sp": 22.1191,
+      "sens_95sp": 0.4754,
+      "auroc": 0.8262
+    },
+    "Atlas_fi_reg_tx_sum": {
+      "thr_95sp": 0.1685,
+      "sens_95sp": 0.623,
+      "auroc": 0.9084
+    },
+    "Atlas_fi_RNA_SEQ": {
+      "thr_95sp": 0.0197,
+      "sens_95sp": 0.6885,
+      "auroc": 0.9397
+    },
+    "Atlas_fi_CAGE": {
+      "thr_95sp": 0.036,
+      "sens_95sp": 0.541,
+      "auroc": 0.8826
+    },
+    "Atlas_fi_POLYADENYLATION": {
+      "thr_95sp": 0.0065,
+      "sens_95sp": 0.5902,
+      "auroc": 0.8052
+    },
+    "Atlas_fi_SPLICING": {
+      "thr_95sp": 0.077,
+      "sens_95sp": 0.5738,
+      "auroc": 0.8176
+    },
+    "Conservation_Cactus": {
+      "thr_95sp": 0.4345,
+      "sens_95sp": 0.1803,
+      "auroc": 0.6887
+    }
+  },
+  "ClinVar_1B_3UTR_PolyA_v2": {
+    "AG2_v2_RNA_SEQ_gene": {
+      "thr_95sp": 0.0319,
+      "sens_95sp": 0.9286,
+      "auroc": 0.9629
+    },
+    "AG2_v2_CAGE": {
+      "thr_95sp": 0.1141,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9571
+    },
+    "AG2_v2_CHIP_HISTONE": {
+      "thr_95sp": 0.1299,
+      "sens_95sp": 0.6429,
+      "auroc": 0.881
+    },
+    "AG2_v2_CHIP_TF": {
+      "thr_95sp": 0.2,
+      "sens_95sp": 0.7857,
+      "auroc": 0.8448
+    },
+    "AG2_v2_ATAC": {
+      "thr_95sp": 0.078,
+      "sens_95sp": 0.3571,
+      "auroc": 0.74
+    },
+    "AG2_v2_DNASE": {
+      "thr_95sp": 0.12,
+      "sens_95sp": 0.2143,
+      "auroc": 0.7838
+    },
+    "AG2_v2_POLYADENYLATION": {
+      "thr_95sp": 0.1831,
+      "sens_95sp": 0.6429,
+      "auroc": 0.7138
+    },
+    "AG2_v2_METHYLATION": {
+      "thr_95sp": 0.2474,
+      "sens_95sp": 0.4286,
+      "auroc": 0.8381
+    },
+    "AG2_v2_SPLICE_SITES": {
+      "thr_95sp": 0.0397,
+      "sens_95sp": 0.6429,
+      "auroc": 0.8638
+    },
+    "Atlas_AVI_Phred": {
+      "thr_95sp": 18.7129,
+      "sens_95sp": 0.7143,
+      "auroc": 0.9276
+    },
+    "Atlas_fi_reg_tx_sum": {
+      "thr_95sp": 0.1672,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9095
+    },
+    "Atlas_fi_RNA_SEQ": {
+      "thr_95sp": 0.0074,
+      "sens_95sp": 1.0,
+      "auroc": 0.9914
+    },
+    "Atlas_fi_CAGE": {
+      "thr_95sp": 0.0188,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9286
+    },
+    "Atlas_fi_POLYADENYLATION": {
+      "thr_95sp": 0.0403,
+      "sens_95sp": 0.6429,
+      "auroc": 0.779
+    },
+    "Atlas_fi_SPLICING": {
+      "thr_95sp": 0.0571,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9714
+    },
+    "Conservation_Cactus": {
+      "thr_95sp": 0.3473,
+      "sens_95sp": 0.1429,
+      "auroc": 0.7895
+    }
+  },
+  "ClinVar_1A_Full594_Promoter_Enhancer": {
+    "Atlas_AVI_Phred": {
+      "thr_95sp": 21.0857,
+      "sens_95sp": 0.5902,
+      "auroc": 0.811
+    },
+    "Atlas_fi_reg_tx_sum": {
+      "thr_95sp": 0.1355,
+      "sens_95sp": 0.6557,
+      "auroc": 0.9225
+    },
+    "Atlas_fi_RNA_SEQ": {
+      "thr_95sp": 0.0236,
+      "sens_95sp": 0.6721,
+      "auroc": 0.9355
+    },
+    "Atlas_fi_CAGE": {
+      "thr_95sp": 0.0268,
+      "sens_95sp": 0.6066,
+      "auroc": 0.8963
+    },
+    "Atlas_fi_CHIP_HISTONE": {
+      "thr_95sp": 0.0201,
+      "sens_95sp": 0.6066,
+      "auroc": 0.9173
+    },
+    "Atlas_fi_POLYADENYLATION": {
+      "thr_95sp": 0.0068,
+      "sens_95sp": 0.5902,
+      "auroc": 0.8048
+    },
+    "Atlas_fi_SPLICING": {
+      "thr_95sp": 0.1525,
+      "sens_95sp": 0.3279,
+      "auroc": 0.7882
+    },
+    "Conservation_Cactus": {
+      "thr_95sp": 0.491,
+      "sens_95sp": 0.1803,
+      "auroc": 0.6938
+    }
+  },
+  "ClinVar_1B_Full594_3UTR_PolyA": {
+    "Atlas_AVI_Phred": {
+      "thr_95sp": 18.2467,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9317
+    },
+    "Atlas_fi_reg_tx_sum": {
+      "thr_95sp": 0.1356,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9134
+    },
+    "Atlas_fi_RNA_SEQ": {
+      "thr_95sp": 0.0063,
+      "sens_95sp": 1.0,
+      "auroc": 0.9963
+    },
+    "Atlas_fi_CAGE": {
+      "thr_95sp": 0.0127,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9511
+    },
+    "Atlas_fi_CHIP_HISTONE": {
+      "thr_95sp": 0.0284,
+      "sens_95sp": 0.0,
+      "auroc": 0.7929
+    },
+    "Atlas_fi_POLYADENYLATION": {
+      "thr_95sp": 0.027,
+      "sens_95sp": 0.6429,
+      "auroc": 0.8003
+    },
+    "Atlas_fi_SPLICING": {
+      "thr_95sp": 0.0399,
+      "sens_95sp": 0.7857,
+      "auroc": 0.9789
+    },
+    "Conservation_Cactus": {
+      "thr_95sp": 0.2614,
+      "sens_95sp": 0.3571,
+      "auroc": 0.8077
+    }
+  }
+}

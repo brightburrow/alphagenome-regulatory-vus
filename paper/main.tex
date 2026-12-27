@@ -1,0 +1,195 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{placeins}
+\emergencystretch=1.5em
+
+\definecolor{bbdark}{HTML}{1B4F72}
+\title{\textbf{Calibrated AlphaGenome 2 Prioritization of 17 Never-Assayed Non-Splicing Cis-Regulatory VUS Across 7 Dosage-Sensitive Clinical Genes}}
+\author{BrightBurrow Labs\\
+\texttt{research@brightburrowlabs.com} \quad|\quad \url{https://brightburrowlabs.com}\\
+\small Zenodo Concept DOI: \href{https://doi.org/10.5281/zenodo.25672218}{\texttt{10.5281/zenodo.25672218}} \quad|\quad Companion Study (\texttt{D01}): \href{https://doi.org/10.5281/zenodo.25668296}{\texttt{10.5281/zenodo.25668296}}\\
+\small Repository: \url{https://github.com/brightburrow/alphagenome-regulatory-vus}}
+\date{December 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Non-splicing cis-regulatory Variants of Uncertain Significance (VUS) in promoters, 3$'$-UTR polyadenylation signals (PAS), and candidate cis-regulatory elements (cCREs) remain an under-resolved diagnostic gap across dosage-sensitive clinical genes. Recent 2026 benchmarks established key baselines for AlphaGenome and aggregate AlphaGenome Variant Impact (AVI) scores---including Spielmann et al.'s finding that promoter disruptions collapse \texttt{CAGE} while uncoupling from gene-body \texttt{RNA\_SEQ}, Pritchard et al.'s enhancer--promoter benchmark, and PP3/BP4 calibrations showing global \texttt{AVI} cutoffs flag nearly half of ClinVar VUS. Here we perform a modality-dissected empirical calibration of live observed-tissue AlphaGenome~2 (\texttt{v2}, 9 modalities) and deconvolved Atlas attributions across $n=594$ mechanistically stratified ClinVar GRCh38 controls ($n=244$ live AG2~\texttt{v2}) plus $n=3{,}196$ Kircher et al.\ (2019) 4-promoter saturation mutagenesis MPRA variants (\textit{LDLR, HBB, F9, TERT}). On ClinVar promoters/enhancers (Suite~1A; $61$ P/LP vs.\ $75$ $\ge 2\star$ Benign 5$'$-UTR), live AG2~\texttt{v2} \texttt{RNA\_SEQ\_gene} ($\mathrm{AUROC}=0.9355$ $[0.8865\text{--}0.9744]$, $\mathrm{Sens@95\%Sp}=75.4\%$), \texttt{CAGE} ($0.9099$), \texttt{CHIP\_HISTONE} ($0.9054$), and \texttt{CHIP\_TF} ($0.8658$) markedly outperform aggregate \texttt{Atlas\_AVI\_Phred} ($0.8262$; $0.8110$ Full-594) and \texttt{Cactus} ($0.6887$, $18.0\%$). On 3$'$-UTR PAS controls (Suite~1B; $14$ P/LP vs.\ $75$/$250$ Benign 3$'$-UTR), live \texttt{RNA\_SEQ\_gene} reaches $\mathrm{AUROC}=0.9629$ $[0.8777\text{--}1.0000]$ and $92.9\%$ sensitivity ($13/14$, $110\times$ median enrichment; Full-594 \texttt{Atlas\_fi\_RNA\_SEQ} $\mathrm{AUROC}=0.9963$, $100\%$). On translational uORF/\textit{FTL}-IRE negative controls (Suite~1C; $19$ P/LP), $7/9$ live AG2~\texttt{v2} modalities and deconvolved Atlas transcriptional tracks score $0.0\%$ sensitivity at 95\% specificity, whereas aggregate \texttt{AVI\_Phred} fires on $68.4\%$ ($\mathrm{AUROC}=0.9286$ on Full-594; $0.8863$ on v2) via conservation (\texttt{Cactus} $0.9461$). Across Kircher MPRA, \texttt{CAGE} leads correlation ($\rho=0.3494$, $>2\times$ \texttt{RNA\_SEQ} $0.1700$), and on clinical mutations we confirm Spielmann et al.'s \texttt{CAGE}/\texttt{RNA\_SEQ} uncoupling ($7.9\times$ \textit{RB1}, $2.9\times$ \textit{GATA2}, $1.9\times$ \textit{APC} Prom1B) plus positive gain-of-expression on \textit{ANKRD26} ($+0.150$). Screening $2{,}822$ regulatory VUS across 28 dosage-sensitive genes through calibrated live AG2~\texttt{v2}, gnomAD~v4 all-ancestry rarity ($\mathrm{AF}<10^{-4}$ across every subpopulation), and prior-art/XML auditing blindly confirms $5/5$ ($100\%$) overlapping \textit{LDLR} VUS as significant loss-of-expression in Kircher MPRA ($p<10^{-5}$; $4/5$ severe $-2.36$ to $-2.82$ $\log_2$FC; excluded from the novel set) and yields \textbf{17 never-assayed, ultra-rare cis-regulatory VUS across 7 actionable genes} ($11/17$ absent in gnomAD~v4): \textit{BRCA1} \texttt{c.*1363A>T} (\texttt{AATAAA} PAS destruction $-20$\,bp from TES; LCL $\mathrm{PolyA}=1.710$, breast $\mathrm{RNA}=-0.326$); 13 convergent \texttt{NRF1} core-promoter disruptions in \textit{PTEN} ($n=4$, \texttt{NRF1} $-1.43$ to $-1.61$, $15$--$21\times$ \texttt{CAGE/RNA} rescue), \textit{MSH2} ($n=1$, palindromic \texttt{GCGCAGGCATGCGC}), and \textit{APC} Prom1B ($n=8$, $86$--$95$\,bp upstream of GAPPS \texttt{c.-190}, GM12878 \texttt{NRF1} loss/\texttt{YY1} gain); and 3 global-\texttt{AVI} blind-spot rescues in \textit{RB1} ($\mathrm{AVI}=14.15$), \textit{HBA2} ($\mathrm{AVI}=0.78$), and gain-of-expression \textit{ANKRD26} ($\mathrm{AVI}=13.00$). All finalists include offline-verified pre-ATG cloning primers (salt-adjusted GC $\Delta T_m \le 0.6\,^\circ\mathrm{C}$), GTEx/LCL ASE routing, and AlphaGenome Atlas links strictly for non-commercial wet-lab validation.
+\end{abstract}
+
+\section{Introduction}
+Clinical interpretation of variants outside protein-coding exons and canonical splice junctions remains a persistent diagnostic bottleneck \cite{landrum2019clinvar,ellingford2022noncoding,long2026mechanisms}. Pathogenic single-nucleotide variants (SNVs) in core promoters, 3$'$-UTR cleavage and polyadenylation signals (PAS), and cis-regulatory elements (cCREs) cause well-established Mendelian and hereditary cancer syndromes---including Cowden/PTEN Hamartoma Tumor Syndrome \cite{zhou2003pten}, Gastric Adenocarcinoma and Proximal Polyposis of the Stomach (GAPPS) via \textit{APC} Promoter~1B \cite{li2016gapps}, autosomal-dominant Thrombocytopenia~2 (\textit{ANKRD26} 5$'$-UTR repressor disruption) \cite{pippucci2011ankrd26,bluteau2014ankrd26}, and globin-gene thalassemias via \texttt{AATAAA} PAS or GC-box disruption \cite{orkin1985polya}. Yet clinical testing laboratories routinely classify rare non-coding SNVs in these loci as Variants of Uncertain Significance (VUS) because phylogenetic conservation alone misses lineage-specific and duplicated regulatory elements while conflating transcriptional variants with post-transcriptional 5$'$-UTR upstream open reading frames (uORFs).
+
+The introduction of AlphaGenome \cite{avsec2026alphagenome}, the genome-wide AlphaGenome Atlas Variant Impact (AVI) resource \cite{cheng2026atlas}, and AlphaGenome~2 \cite{gayoso2026alphagenome2} enabled 1-Mb-context multimodal regulatory effect prediction across base-pair transcription initiation (\texttt{CAGE}), continuous \texttt{RNA\_SEQ}, chromatin accessibility (\texttt{DNASE}, \texttt{ATAC}), transcription-factor binding (\texttt{CHIP\_TF}), histone modifications (\texttt{CHIP\_HISTONE}), polyadenylation (\texttt{POLYADENYLATION}), DNA methylation, and splicing. Importantly, several 2026 preprints already charted key properties and limitations that directly inform our study design: Spielmann et al.\ \cite{spielmann2026promoter} showed via systematic synthetic promoter perturbations that AlphaGenome predicted \texttt{CAGE} drops sharply while gene-body \texttt{RNA\_SEQ} often fails to propagate downstream exon loss; Pritchard et al.\ \cite{pritchard2026enhancer} demonstrated strong AlphaGenome~2 gains in cell-type-matched regulatory contexts alongside lower concordance for distal CRISPR prime edits; Babazade et al.\ \cite{babazade2026calibration} and Miranda et al.\ \cite{miranda2026calibration} calibrated aggregate \texttt{AVI} for ACMG/AMP PP3/BP4 evidence across broad variant bins; and Qu \& Hakonarson \cite{qu2026avi} showed that a single global ClinVar \texttt{AVI\_QUANTILE} cutoff flags $45.44\%$ ($11{,}356 / 24{,}989$) of VUS.
+
+Building on our companion cryptic-splice and ASO-amenable pseudoexon study (\texttt{D01}) \cite{brightburrow2026splice}, we explicitly narrow our claim: we do \textbf{not} claim priority on benchmarking AlphaGenome broadly, diagnosing promoter \texttt{CAGE}/\texttt{RNA\_SEQ} uncoupling, or calibrating pan-modality \texttt{AVI}. Instead, we contribute:
+\begin{enumerate}
+  \item \textbf{Mechanistically stratified calibration on real human clinical non-splicing controls and 4-promoter MPRA:} Separating promoter/enhancer transcription (Suite~1A), 3$'$-UTR polyadenylation (Suite~1B), and translational uORF/IRE negative controls (Suite~1C) across $n=594$ ClinVar SNVs plus $n=3{,}196$ Kircher et al.\ (2019) MPRA variants \cite{kircher2019saturation} to quantify conservation confounding in aggregate \texttt{AVI} and validate Spielmann et al.'s \texttt{CAGE}-vs-\texttt{RNA\_SEQ} uncoupling on clinical mutations.
+  \item \textbf{A zero-prior-art, ultra-rare, bench-ready shortlist of 17 non-splicing cis-regulatory VUS across 7 actionable genes:} Isolated from $2{,}822$ regulatory VUS across 28 dosage-sensitive genes via live AlphaGenome~2, gnomAD~v4 all-ancestry filtering, ENCODE cCRE annotation \cite{encode2020ccre}, GTEx v10/v8 \cite{gtex2020atlas} plus live GM12878 LCL concordance, and deterministic offline verification (\texttt{./verify.sh}) of all sequences, motifs, and dual-luciferase cloning primers.
+\end{enumerate}
+
+\section{Methods}
+
+\subsection{ClinVar GRCh38 Snapshot and Mechanistic Calibration Suites}
+ClinVar GRCh38 assertions were frozen from NCBI \texttt{variant\_summary.txt.gz} (\texttt{Last-Modified: Mon, 21 Dec 2026 14:04:30 GMT}; SHA-256 \texttt{7b4da8d74cd17ae0...58fe9b2}; $4{,}297{,}891$ total GRCh38 SNVs; $106{,}597$ UTR/promoter SNVs; $24{,}409$ panel intergenic/deep-regulatory SNVs). Canonical MANE Select \cite{morales2022mane} TSS and TES coordinates were obtained from GENCODE v46 via AlphaGenome's reference interface (\texttt{ag\_ref.py}). To avoid conflating distinct molecular mechanisms, we partitioned $n=594$ non-splicing ClinVar controls into three positive/negative-control suites paired with Benign/Likely Benign (B/LB) controls (Full-594 $\ge 1\star$ benign pools: $n=250$ Benign 5$'$-UTR/promoter [$111\ge 2\star$] and $n=250$ Benign 3$'$-UTR [$220\ge 2\star$]; strictly $\ge 2\star$ live AlphaGenome~2 subset: $n=75$ Benign 5$'$-UTR/promoter and $n=75$ Benign 3$'$-UTR in the $n=244$ live set):
+\begin{itemize}
+  \item \textbf{Suite~1A (Promoter \& Enhancer Transcription; $n_{\mathrm{pos}}=61$):} $59$ P/LP promoter SNVs across 11 genes (\textit{ANKRD26, APC, BRCA1, F7, F9, HBB, INS, LDLR, MLH1, PROS1, RB1}) plus $2$ distal enhancer SNVs (\textit{GATA2} +9.5\,kb, \textit{SHH} ZRS), benchmarked against Benign 5$'$-UTR/promoter controls ($75$ $\ge 2\star$ on live AG2~\texttt{v2}; $250$ $\ge 1\star$ on Full-594 Atlas AVI; $42$ vs.\ $111$ on Strict $\ge 2\star$).
+  \item \textbf{Suite~1B (3$'$-UTR Polyadenylation \& Cleavage Region; $n_{\mathrm{pos}}=14$):} P/LP 3$'$-UTR polyadenylation, cleavage-site, and 3$'$-UTR stability SNVs across 6 genes (\textit{F2, F9, HBA2, HBB, INS, NAA10}) benchmarked against Benign 3$'$-UTR controls ($75$ $\ge 2\star$ live AG2~\texttt{v2}; $250$ $\ge 1\star$ Full-594).
+  \item \textbf{Suite~1C (Mechanistic Specificity Negative Control; $n_{\mathrm{pos}}=19$):} P/LP post-transcriptional 5$'$-UTR uORF and iron-responsive element (IRE) SNVs across \textit{ENG, FTL}, and \textit{MEF2C} (which disrupt translation rather than transcription or chromatin accessibility), benchmarked against Benign 5$'$-UTR controls.
+  \item \textbf{Suite~1D (Orthogonal Saturation Mutagenesis MPRA; $n=3{,}196$):} Kircher et al.\ (2019) \cite{kircher2019saturation} single-nucleotide MPRA measurements across 4 clinical promoters (\textit{LDLR} $954$, \textit{HBB} $561$, \textit{F9} $904$, \textit{TERT} $777$; $274$ significant disruptive vs.\ $2{,}922$ non-significant).
+\end{itemize}
+Every live AlphaGenome~2 (\texttt{alphagenome>=2.1.0}, 1\,Mb context) prediction used strictly \texttt{observed} disease-matched human biosamples, extracting 9 modalities (\texttt{RNA\_SEQ\_gene}, \texttt{CAGE}, \texttt{CHIP\_HISTONE}, \texttt{CHIP\_TF}, \texttt{ATAC}, \texttt{DNASE}, \texttt{POLYADENYLATION}, \texttt{METHYLATION}, \texttt{SPLICE\_SITES}) alongside precomputed Atlas \texttt{AVI\_Phred}, deconvolved Atlas feature attributions (\texttt{fi\_MAX\_ABS\_\allowbreak RNA\_SEQ}, \texttt{fi\_MAX\_ABS\_\allowbreak CAGE}, \texttt{fi\_reg\_\allowbreak tx\_sum}, \texttt{fi\_MERGED\_\allowbreak SPLICING}), and \texttt{Cactus 241-way} conservation. AUROC, AUPRC, and Sensitivity at 95\% Specificity ($\mathrm{Sens@95\%Sp}$) were computed with deterministic $1{,}000\times$ ($500\times$ for MPRA) bootstrap 95\% confidence intervals (\texttt{seed=42}).
+
+\subsection{Phase 2--3 VUS Screen, Prior-Art Audit, and Bench Assay Specification}
+We extracted $2{,}822$ pure non-coding regulatory ClinVar VUS across 28 dosage-sensitive hereditary cancer and Mendelian genes (\textit{ACVRL1, ANKRD26, APC, ATM, ATP7B, BRCA1, BRCA2, CDKN2A, ENG, FBN1, GATA2, HBA2, HBB, LDLR, MLH1, MSH2, NF1, PAX6, PROS1, PTEN, RB1, RUNX1, SHH, STK11, TERT, TP53, TSC1, TSC2}). After excluding $32$ coding-isoform overlaps and splicing-dominated hits, $249$ modality-triaged candidates underwent prioritized live AlphaGenome~2 scoring ($n=133$), yielding $59$ direction-concordant non-splicing elites. Strict gnomAD~v4 \cite{chen2023gnomad} all-ancestry filtering ($\mathrm{AF}<10^{-4}$ across \emph{every} genetic-ancestry subpopulation) eliminated $18$ ancestry-specific polymorphisms, leaving $41$ ultra-rare candidates.
+
+All $41$ survivors entered our Phase~3 prior-art and mechanism gate across PubMed, Europe PMC, OpenAlex, ClinVar submission notes, and Kircher et al.\ (2019) MPRA tables. Twenty-one previously assayed or published variants (including $5/5$ overlapping \textit{LDLR} MPRA variants and published \textit{HBB}/\textit{TERT}/\textit{ANKRD26} loci) and $3$ tissue-inconsistent or non-PAS 3$'$-UTR candidates (\textit{FBN1, NF1, MLH1}) were dropped. For \textit{HBA2} \texttt{c.-157C>T}, an automated Europe PMC tokenization hit (\texttt{PMC7341591} / \texttt{PMID:32641076}) was directly audited via full-text XML retrieval, confirming $0$ occurrences of \texttt{HBA2}, \texttt{c.-157}, \texttt{172756}, or \texttt{rs2505429891}. Every finalist was further annotated against ENCODE SCREEN v3 cCREs \cite{encode2020ccre}, live GM12878 LCL (\texttt{EFO:0002784}) AlphaGenome~2 expression/chromatin/TF ChIP-seq tracks, GTEx~v10 and v8 Whole Blood and EBV-LCL median TPM \cite{gtex2020atlas}, local GRCh38 $\pm 800$\,bp reference windows (verifying $17/17$ \texttt{REF} alleles, exact sense-strand motifs, and $0$ MANE 5$'$-UTR uATG creations/destructions), and QC-matched pre-ATG dual-luciferase cloning primer pairs ($18$--$24$\,nt, GC $42$--$68\%$, salt-adjusted GC $T_m$ $57$--$66\,^\circ\mathrm{C}$, $\Delta T_m \le 2.0\,^\circ\mathrm{C}$, zero $\ge 5$-bp homopolymers, terminating strictly upstream of every promoter gene's native CDS \texttt{ATG}).
+
+\section{Results}
+
+\subsection{Phase 1 Calibration: Modality Deconvolution, Specificity, and Clinical \texttt{CAGE}/\texttt{RNA\_SEQ} Uncoupling}
+Table~\ref{tab:calibration} and Figure~\ref{fig:cal} summarize our four empirical calibration suites, all recomputed offline to $0.00\times 10^{0}$ tolerance by \texttt{scripts/recompute\_calibration.py}:
+\begin{enumerate}
+  \item \textbf{Deconvolved AlphaGenome~2 tracks outperform aggregate \texttt{AVI} and conservation on clinical promoters/enhancers (Suite~1A):} Live AG2~\texttt{v2} \texttt{RNA\_SEQ\_gene} achieved $\mathrm{AUROC}=0.9355$ $[0.8865\text{--}0.9744]$ ($\mathrm{AUPRC}=0.9366$, $\mathrm{Sens@95\%Sp}=75.4\%$), followed by \texttt{CAGE} ($0.9099$ $[0.8581\text{--}0.9560]$), \texttt{CHIP\_HISTONE} ($0.9054$), \texttt{CHIP\_TF} ($0.8658$), and \texttt{ATAC} ($0.8568$). Aggregate \texttt{Atlas\_AVI\_Phred} trailed by $>10$ AUROC points ($0.8262$ $[0.7495\text{--}0.8884]$, $47.5\%$ sensitivity; $0.8110$ on Full-594 vs.\ $0.9355$ for deconvolved \texttt{Atlas\_fi\_RNA\_SEQ}), while \texttt{Cactus 241-way} conservation reached only $0.6887$ ($18.0\%$ sensitivity).
+  \item \textbf{Near-perfect discrimination on 3$'$-UTR PolyA signal mutations (Suite~1B):} Live AG2~\texttt{v2} \texttt{RNA\_SEQ\_gene} achieved $\mathrm{AUROC}=0.9629$ $[0.8777\text{--}1.0000]$ and \textbf{$92.9\%$ sensitivity at 95\% specificity} ($13/14$; positive median $0.6272$ vs.\ benign median $0.0057$, a $110\times$ separation), while Full-594 \texttt{Atlas\_fi\_RNA\_SEQ} reached $\mathrm{AUROC}=0.9963$ $[0.9886\text{--}1.0000]$ ($100.0\%$ sensitivity, $14/14$).
+  \item \textbf{Clean mechanistic specificity on translational uORF/IRE negative controls (Suite~1C):} Seven of nine live AG2~\texttt{v2} modalities (\texttt{RNA\_SEQ\_gene}, \texttt{CHIP\_HISTONE}, \texttt{CHIP\_TF}, \texttt{ATAC}, \texttt{DNASE}, \texttt{POLYADENYLATION}, \texttt{METHYLATION}) and deconvolved Atlas transcriptional features (\texttt{fi\_reg\_tx\_sum}, \texttt{fi\_RNA\_SEQ}, \texttt{fi\_CAGE}) scored \textbf{$0.0\%$ sensitivity at 95\% specificity} ($\mathrm{AUROC}=0.30$--$0.69$), confirming they do not spuriously fire on non-transcriptional 5$'$-UTR translational mechanisms (while \texttt{AG2\_v2\_CAGE} $26.3\%$ [$5/19$] and \texttt{SPLICE\_SITES} $36.8\%$ [$7/19$] reflected exclusively TSS/exon-1-proximal \textit{FTL} IRE variants, with $0/19$ hits on \textit{ENG} or \textit{MEF2C}). Conversely, aggregate \texttt{Atlas\_AVI\_Phred} fired at $\mathrm{AUROC}=0.9286$ ($68.4\%$ sensitivity on Full-594; $\mathrm{AUROC}=0.8863$ on v2) solely because of phylogenetic conservation (\texttt{Cactus} $\mathrm{AUROC}=0.9461$).
+  \item \textbf{Kircher MPRA confirmation and real-patient \texttt{CAGE}-vs-\texttt{RNA\_SEQ} uncoupling:} Across $n=3{,}196$ Kircher et al.\ (2019) promoter variants, \texttt{Atlas\_fi\_CAGE} achieved the top Spearman correlation ($\rho=0.3494$), more than double \texttt{Atlas\_fi\_RNA\_SEQ} ($\rho=0.1700$) and \texttt{Cactus} ($\rho=0.1518$), while splicing was orthogonal ($\rho=-0.0186$, $\mathrm{AUROC}=0.3658$). On real clinical Suite~1A mutations, median $|\mathrm{AG2\ CAGE}|/|\mathrm{AG2\ RNA\_SEQ}|$ reached \textbf{$7.93\times$} on \textit{RB1} ($n=4$, $-1.171$ vs.\ $-0.148$), \textbf{$2.89\times$} on \textit{GATA2} +9.5\,kb ($n=1$, $-0.351$ vs.\ $-0.121$), \textbf{$2.20\times$} on \textit{HBB} ($n=20$), \textbf{$2.06\times$} on \textit{LDLR} ($n=7$), and \textbf{$1.88\times$} on \textit{APC} Prom1B ($n=4$, $-0.366$ vs.\ $-0.195$), while predicting the correct \textbf{positive gain-of-expression} direction on \textit{ANKRD26} ($n=11$, median $\mathrm{CAGE}=+0.150$, ratio $2.36\times$).
+  \item \textbf{Prospective blind validation on \textit{LDLR} ClinVar VUS:} Five \textit{LDLR} promoter VUS passed our Phase~2 AlphaGenome~2 + gnomAD~v4 filter and overlapped Kircher et al.\ (2019) MPRA; \textbf{$5/5$ ($100\%$)} were experimentally confirmed as significant loss-of-expression ($p<10^{-5}$), including $4/5$ severe collapses (\texttt{c.-135C>A} $-2.82$, \texttt{c.-140C>A} $-2.49$, \texttt{c.-188C>T} $-2.41$, \texttt{c.-138T>C} $-2.36$ $\log_2$FC) and $1/5$ moderate significant loss (\texttt{c.-101T>C} $-0.32$ $\log_2$FC). All 5 were excluded from our novel shortlist.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Phase~1 empirical calibration across ClinVar non-splicing suites ($n=594$ Atlas AVI; $n=244$ live AG2~\texttt{v2}) and Kircher et al.\ (2019) 4-promoter MPRA ($n=3{,}196$; $1{,}000\times$ / $500\times$ bootstrap 95\% CIs).}
+\label{tab:calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+\textbf{Suite ($n_{\mathrm{pos}}/n_{\mathrm{neg}}$)} & \textbf{Model / Modality} & \textbf{AUROC [95\% CI]} & \textbf{AUPRC} & \textbf{Sens@95\%Sp} & \textbf{Thr@95\%Sp} & \textbf{Spearman $\rho$} \\
+\midrule
+1A Promoter/Enhancer (v2) & \textbf{AG2\_v2\_RNA\_SEQ\_gene} & \textbf{0.9355} [0.8865--0.9744] & \textbf{0.9366} & \textbf{75.4\%} & 0.0985 & --- \\
+($61 / 75$) & AG2\_v2\_CAGE & 0.9099 [0.8581--0.9560] & 0.9105 & 65.6\% & 0.1946 & --- \\
+ & AG2\_v2\_CHIP\_HISTONE & 0.9054 [0.8541--0.9502] & 0.9051 & 67.2\% & 0.1507 & --- \\
+ & AG2\_v2\_CHIP\_TF & 0.8658 [0.7995--0.9190] & 0.8495 & 54.1\% & 0.3140 & --- \\
+ & Atlas\_AVI\_Phred & 0.8262 [0.7495--0.8884] & 0.8318 & 47.5\% & 22.1191 & --- \\
+ & Conservation\_Cactus & 0.6887 [0.5944--0.7784] & 0.6203 & 18.0\% & 0.4345 & --- \\
+\midrule
+1A Promoter/Enh (Full-594) & \textbf{Atlas\_fi\_RNA\_SEQ} & \textbf{0.9355} [0.8903--0.9663] & \textbf{0.8286} & \textbf{67.2\%} & 0.0236 & --- \\
+($61 / 250$; $\ge 2\star$ $42/111$: $0.9633$) & Atlas\_fi\_reg\_tx\_sum & 0.9225 [0.8754--0.9564] & 0.8132 & 65.6\% & 0.1355 & --- \\
+ & Atlas\_AVI\_Phred & 0.8110 [0.7374--0.8734] & 0.6958 & 59.0\% & 21.0857 & --- \\
+\midrule
+1B 3$'$-UTR PolyA (v2) & \textbf{AG2\_v2\_RNA\_SEQ\_gene} & \textbf{0.9629} [0.8777--1.0000] & \textbf{0.9177} & \textbf{92.9\%} & 0.0319 & --- \\
+($14 / 75$) & AG2\_v2\_CAGE & 0.9571 [0.9024--0.9938] & 0.8503 & 78.6\% & 0.1141 & --- \\
+ & Atlas\_AVI\_Phred & 0.9276 [0.8260--0.9899] & 0.8336 & 71.4\% & 18.7129 & --- \\
+1B 3$'$-UTR PolyA (Full-594) & \textbf{Atlas\_fi\_RNA\_SEQ} & \textbf{0.9963} [0.9886--1.0000] & \textbf{0.9452} & \textbf{100.0\%} & 0.0063 & --- \\
+($14 / 250$) & Conservation\_Cactus & 0.8077 [0.6615--0.9238] & 0.2075 & 35.7\% & 0.2614 & --- \\
+\midrule
+1C Neg-Ctrl uORF/IRE (v2) & AG2\_v2\_RNA\_SEQ\_gene & 0.6912 [0.5679--0.8101] & 0.2933 & \textbf{0.0\%} & 0.0985 & --- \\
+($19 / 75$) & AG2\_v2\_CHIP\_TF & 0.2975 [0.1976--0.4119] & 0.1452 & \textbf{0.0\%} & 0.3140 & --- \\
+ & Conservation\_Cactus & 0.9425 [0.8940--0.9840] & 0.6729 & 73.7\% & 0.4345 & --- \\
+1C Neg-Ctrl (Full-594) & Atlas\_fi\_reg\_tx\_sum & 0.4501 [0.3312--0.5628] & 0.0637 & \textbf{0.0\%} & 0.1355 & --- \\
+($19 / 250$) & Atlas\_AVI\_Phred & 0.9286 [0.8857--0.9601] & 0.3708 & 68.4\% & 21.0857 & --- \\
+\midrule
+1D Kircher 2019 MPRA & \textbf{Atlas\_fi\_CAGE} & 0.7378 [0.7049--0.7643] & 0.1850 & 16.4\% & 0.0636 & \textbf{0.3494} \\
+($274 / 2{,}922$; 4 promoters) & Atlas\_AVI\_Phred & \textbf{0.7815} [0.7567--0.8036] & 0.1927 & 13.9\% & 22.8908 & 0.2962 \\
+ & Atlas\_fi\_RNA\_SEQ & 0.5492 [0.5122--0.5843] & 0.0955 & 5.1\% & 0.1109 & 0.1700 \\
+ & Conservation\_Cactus & 0.7112 [0.6810--0.7429] & \textbf{0.2912} & \textbf{24.8\%} & 0.2790 & 0.1518 \\
+ & Atlas\_fi\_SPLICING & 0.3658 [0.3351--0.3985] & 0.0829 & 2.9\% & 0.1696 & $-0.0186$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig1_calibration_and_spielmann.pdf}
+\caption{\textbf{Phase~1 empirical calibration and clinical validation of \texttt{CAGE}-vs-\texttt{RNA\_SEQ} uncoupling.} (A) ClinVar AUROC ($1{,}000\times$ bootstrap 95\% CIs) across Suite~1A promoters/enhancers, Suite~1B 3$'$-UTR PolyA signals, and Suite~1C negative-control translational uORFs/IREs, showing clean specificity of deconvolved AlphaGenome~2 tracks versus conservation-driven false positives in aggregate \texttt{AVI\_Phred}. (B) Pooled Spearman $\rho$ across $N=3{,}196$ variants from the Kircher et al.\ (2019) 4-promoter MPRA (\texttt{CAGE} leads at $0.349$). (C) Real-patient median $|\mathrm{AG2\ CAGE}|/|\mathrm{AG2\ RNA\_SEQ}|$ ratio across Suite~1A clinical genes ($7.9\times$ on \textit{RB1}, $2.9\times$ on \textit{GATA2}, positive gain-of-expression on \textit{ANKRD26}), plus prospective blind validation of $5/5$ \textit{LDLR} VUS in Kircher MPRA.}
+\label{fig:cal}
+\end{figure}
+
+\subsection{The 17 Vetted Never-Assayed Cis-Regulatory VUS Across 7 Actionable Genes}
+Table~\ref{tab:shortlist} and Figures~\ref{fig:heatmap}--\ref{fig:tracks} detail the 17 zero-prior-art finalists surviving all empirical, gnomAD~v4 ($11/17$ completely absent; $6/17$ $\mathrm{AC}=1$--$4$ with max subpopulation $\mathrm{AF}\le 8.75\times 10^{-5}$), motif, and prior-art filters:
+
+\paragraph{Tier~1A: \textit{BRCA1} Canonical 3$'$-UTR \texttt{AATAAA} PolyA Signal Destruction ($n=1$).}
+\textit{BRCA1} \texttt{c.*1363A>T} (\texttt{chr17:43044315:T>A}, \texttt{VCV000438907}, Quest Diagnostics, gnomAD~v4 singleton $\mathrm{AC}=1$) directly converts the canonical hexameric cleavage-polyadenylation signal \texttt{AATAAA} to \texttt{AATAAT} exactly $20$\,bp upstream of the MANE Select TES (\texttt{chr17:43044295}). Live AlphaGenome~2 predicts strong polyadenylation failure and transcript loss in both breast epithelium ($\mathrm{PolyA}=0.8676$, $\mathrm{RNA\_SEQ}=-0.3258$) and GM12878 LCL ($\mathrm{PolyA}=1.710$, $\mathrm{RNA\_SEQ}=-0.189$, \texttt{POLR2AphosphoS2/S5} termination loss), with Fig.~\ref{fig:tracks}A illustrating textbook 3$'$-UTR coverage collapse paired with abnormal $2.5$-kb downstream transcriptional read-through. Because \textit{BRCA1} is robustly expressed in EBV-LCLs ($20.93$\,TPM in GTEx~v10), carriers can be confirmed directly via 3$'$-RACE and LCL ASE RT-qPCR alongside a $481$-bp \texttt{psiCHECK-2}/\texttt{pmirGLO} 3$'$-UTR reporter.
+
+\paragraph{Tier~1B: Convergent \texttt{NRF1} Core-Promoter Collapse Across Three Tumor Suppressors ($n=13$).}
+Unbiased screening converged independently on the nuclear respiratory factor 1 (\texttt{NRF1}) core-promoter binding motif in three high-penetrance hereditary cancer genes:
+\begin{itemize}
+  \item \textbf{\textit{PTEN} ($n=4$: \texttt{c.-1122C>T}, \texttt{c.-1121A>T}, \texttt{c.-1125G>C}, \texttt{c.-1125G>T}; GeneDx \& Ambry; $3/4$ absent in gnomAD~v4):} Clustered across 5 consecutive bases inside ENCODE PLS \texttt{EH38E2914737} ($-281$ to $-277$\,bp upstream of MANE TSS), producing the strongest GM12878 LCL \texttt{NRF1} ChIP-seq collapse in the entire 28-gene screen ($-1.43$ to $-1.61$ single-ended; $-0.88$ to $-1.02$ paired-ended), severe \texttt{CAGE} ($-0.70$ to $-0.74$) and \texttt{DNase} ($-0.47$ to $-0.57$) loss (Fig.~\ref{fig:tracks}B), and a dramatic $15.3$--$21.4\times$ (cluster median $17.5\times$) Spielmann \texttt{CAGE}/\texttt{RNA\_SEQ} uncoupling ($\mathrm{RNA}=-0.034$ to $-0.047$). High expression in Whole Blood ($44.81$\,TPM) and LCLs ($56.11$\,TPM) permits direct blood ASE confirmation plus one $500$-bp pre-ATG \texttt{pGL4.10} construct covering all 4 VUS.
+  \item \textbf{\textit{MSH2} ($n=1$: \texttt{c.-228C>T}, \texttt{VCV001789080}, Ambry Genetics, $\mathrm{AC}=1$):} Disrupts the central nucleotide of the 14-bp palindromic \texttt{GCGCAGGCATGCGC} \texttt{NRF1} motif in ENCODE PLS \texttt{EH38E3342607} ($-192$\,bp from TSS), collapsing GM12878 LCL \texttt{NRF1} ($-1.26/-0.77$), colonic mucosa \texttt{CAGE} ($-0.219$) and \texttt{RNA\_SEQ} ($-0.116$), and LCL \texttt{CAGE} ($-0.255$), \texttt{RNA} ($-0.143$), and \texttt{DNase} ($-0.412$) with $\mathrm{Splice}=0.000$ (Fig.~\ref{fig:tracks}D; GTEx LCL $13.64$--$34.55$\,TPM; pre-ATG $462$-bp \texttt{pGL4.10} insert).
+  \item \textbf{\textit{APC} Promoter~1B ($n=8$: \texttt{c.-285G>C} to \texttt{c.-276C>A/G}; Labcorp/Invitae; $5/8$ absent):} Concentrated in a 10-bp \texttt{GCGCCTGCGC} \texttt{NRF1} motif inside \texttt{EH38E3654283} exactly $86$--$95$\,bp upstream of the canonical GAPPS pathogenic \texttt{YY1} site (\texttt{c.-190G>A} \cite{li2016gapps}). Strikingly, AlphaGenome~2 predicts a unified \textbf{reciprocal GM12878 LCL \texttt{NRF1} loss ($-0.39$ to $-0.87$) coupled to ectopic \texttt{YY1} gain ($+0.46$ to $+0.78$)} (Fig.~\ref{fig:tracks}C), repressing colonic mucosa and LCL \texttt{CAGE}/\texttt{RNA}/\texttt{DNase} with $\mathrm{Splice}=0.000$. One single verified $489$-bp non-coding Exon~1B \texttt{pGL4.10} amplicon spans all 8 VUS, the Promoter~1B TSS, and the GAPPS \texttt{c.-190G>A} positive control.
+\end{itemize}
+
+\paragraph{Tier~2: Global-\texttt{AVI} and Conservation Blind-Spot Rescues ($n=3$, all absent in gnomAD~v4).}
+Three absent-in-gnomAD~v4 VUS scored well below the calibrated global \texttt{AVI\_Phred} 95\%-specificity threshold ($21.1$) yet fired decisively on live observed-tissue AlphaGenome~2: (i) \textbf{\textit{RB1} \texttt{c.-114A>G}} ($\mathrm{AVI}=14.15$, \texttt{EH38E3065557}, $+48$\,bp from TSS, $0$ uATG artifacts, GM12878 LCL proxy \texttt{CREB1} $-0.44$ / \texttt{SP1} $-0.30$ loss, $\mathrm{CAGE}=-0.592$, $\mathrm{DNase}=-0.449$; Whole Blood $7.54$\,TPM, LCL $64.37$\,TPM; pre-ATG $490$-bp insert); (ii) \textbf{\textit{HBA2} \texttt{c.-157C>T}} ($\mathrm{AVI}=0.78$ due to primate segmental duplication low conservation, destroying the canonical \texttt{CCCCGCCC} SP1/KLF4 GC-box at $-120$\,bp; K562 $\mathrm{RNA}=-0.752$, $\mathrm{CAGE}=-0.611$, $\mathrm{Splice}=0.000$; Whole Blood $83{,}539$\,TPM; pre-ATG $401$-bp gBlock / \textit{HBA2}-anchored insert); and (iii) \textbf{\textit{ANKRD26} \texttt{c.-106T>G}} ($\mathrm{AVI}=13.00$, explicitly annotated as ``not conserved'' by GeneDx, \texttt{EH38E2892286} $+62$\,bp from TSS, $0$ uATG artifacts, K562 \textbf{gain-of-expression} $\mathrm{CAGE}=+0.229$, $\mathrm{RNA}=+0.262$, $\mathrm{ChIP\_TF}=0.342$ with secondary 5$'$-UTR $\mathrm{PolyA}=0.193$ and $\mathrm{Splice}=0.138$, plus GM12878 LCL \texttt{GABPA} $+0.16$/\texttt{ELF1} $+0.14$ ETS gain---while LCL \texttt{CAGE} is $-0.102$, reinforcing megakaryocytic \texttt{K562}/\texttt{HEL} validation via our pre-ATG $479$-bp insert \cite{pippucci2011ankrd26,bluteau2014ankrd26}).
+
+\begin{table}[t]
+\centering
+\caption{Summary of the 17 vetted, never-assayed, ultra-rare cis-regulatory ClinVar VUS across 7 actionable genes (all $17/17$ \texttt{REF} alleles, motifs, gnomAD~v4 $\mathrm{AF}<10^{-4}$, and cloning primers verified offline by \texttt{./verify.sh}).}
+\label{tab:shortlist}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}rllllrrrrrll@{}}
+\toprule
+\textbf{\#} & \textbf{Gene} & \textbf{HGVS} & \textbf{GRCh38} & \textbf{ClinVar VCV} & \textbf{AC} & \textbf{CAGE} & \textbf{RNA} & \textbf{TF/PA} & \textbf{AVI} & \textbf{LCL TPM} & \textbf{Mechanism} \\
+\midrule
+1 & \textit{BRCA1} & \texttt{c.*1363A>T} & \texttt{chr17:43044315:T>A} & \texttt{VCV000438907} & 1 & $+0.02$ & $-0.33$ & PA $0.87$ & 22.4 & 20.93 & \texttt{AATAAA}$\to$\texttt{AATAAT} PAS \\
+\midrule
+2 & \textit{PTEN} & \texttt{c.-1122C>T} & \texttt{chr10:87863347:C>T} & \texttt{VCV000488922} & 0 & $-0.74$ & $-0.05$ & TF $1.61$ & 23.5 & 56.11 & PLS \texttt{NRF1} ($-1.61$) \\
+3 & \textit{PTEN} & \texttt{c.-1121A>T} & \texttt{chr10:87863348:A>T} & \texttt{VCV000234686} & 0 & $-0.73$ & $-0.04$ & TF $1.58$ & 20.0 & 56.11 & PLS \texttt{NRF1} ($-1.58$) \\
+4 & \textit{PTEN} & \texttt{c.-1125G>C} & \texttt{chr10:87863344:G>C} & \texttt{VCV001799011} & 0 & $-0.72$ & $-0.03$ & TF $1.52$ & 22.1 & 56.11 & PLS \texttt{NRF1} ($-1.52$) \\
+5 & \textit{PTEN} & \texttt{c.-1125G>T} & \texttt{chr10:87863344:G>T} & \texttt{VCV001799026} & 1 & $-0.70$ & $-0.05$ & TF $1.43$ & 22.6 & 56.11 & PLS \texttt{NRF1} ($-1.43$) \\
+6 & \textit{MSH2} & \texttt{c.-228C>T} & \texttt{chr2:47402964:C>T} & \texttt{VCV001789080} & 1 & $-0.22$ & $-0.12$ & TF $0.44$ & 23.9 & 13.64 & Palindromic \texttt{NRF1} ($-1.26$) \\
+7 & \textit{APC} & \texttt{c.-278C>A} & \texttt{chr5:112707440:C>A} & \texttt{VCV000645275} & 0 & $-0.37$ & $-0.11$ & TF $0.26$ & 22.4 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+8 & \textit{APC} & \texttt{c.-283G>C} & \texttt{chr5:112707435:G>C} & \texttt{VCV001018804} & 0 & $-0.34$ & $-0.13$ & TF $0.22$ & 17.7 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+9 & \textit{APC} & \texttt{c.-280T>C} & \texttt{chr5:112707438:T>C} & \texttt{VCV000537629} & 1 & $-0.34$ & $-0.11$ & TF $0.24$ & 16.7 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+10 & \textit{APC} & \texttt{c.-276C>A} & \texttt{chr5:112707442:C>A} & \texttt{VCV000469874} & 4 & $-0.31$ & $-0.10$ & TF $0.27$ & 18.8 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+11 & \textit{APC} & \texttt{c.-276C>G} & \texttt{chr5:112707442:C>G} & \texttt{VCV001044099} & 0 & $-0.30$ & $-0.11$ & TF $0.25$ & 19.3 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+12 & \textit{APC} & \texttt{c.-279G>A} & \texttt{chr5:112707439:G>A} & \texttt{VCV001034937} & 1 & $-0.30$ & $-0.09$ & TF $0.25$ & 20.6 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+13 & \textit{APC} & \texttt{c.-283G>T} & \texttt{chr5:112707435:G>T} & \texttt{VCV001379550} & 0 & $-0.27$ & $-0.09$ & TF $0.20$ & 17.0 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+14 & \textit{APC} & \texttt{c.-285G>C} & \texttt{chr5:112707433:G>C} & \texttt{VCV002968582} & 0 & $-0.21$ & $-0.08$ & TF $0.25$ & 11.9 & 9.40 & Prom1B \texttt{NRF1}/+\texttt{YY1} \\
+\midrule
+15 & \textit{RB1} & \texttt{c.-114A>G} & \texttt{chr13:48303799:A>G} & \texttt{VCV003605612} & 0 & $-0.59$ & $-0.14$ & TF $0.44$ & \textbf{14.2} & 64.37 & \texttt{CREB1}/\texttt{SP1} rescue \\
+16 & \textit{HBA2} & \texttt{c.-157C>T} & \texttt{chr16:172756:C>T} & \texttt{VCV002775407} & 0 & $-0.61$ & $-0.75$ & TF $0.50$ & \textbf{0.8} & 1.44$^\dagger$ & \texttt{CCCCGCCC} GC-box rescue \\
+17 & \textit{ANKRD26} & \texttt{c.-106T>G} & \texttt{chr10:27100432:A>C} & \texttt{VCV003359291} & 0 & $+0.23$ & $+0.26$ & TF $0.34$ & \textbf{13.0} & 5.58 & ETS gain-of-expression \\
+\bottomrule
+\end{tabular}%
+}
+\vspace{2pt}
+\footnotesize{$^\dagger$\textit{HBA2} GTEx~v10 Whole Blood expression is $83{,}539.1$\,TPM ($80{,}863.6$\,TPM in v8). Primary tissue \texttt{CAGE}/\texttt{RNA}/\texttt{ChIP\_TF} values reflect observed disease-matched conditions (\textit{BRCA1}: breast epithelium; \textit{MSH2}/\textit{APC}: colonic mucosa; \textit{PTEN}/\textit{RB1}: GM12878 LCL; \textit{HBA2}/\textit{ANKRD26}: K562).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig2_shortlist_17_modality_heatmap.pdf}
+\caption{\textbf{Multi-modality AlphaGenome~2 profile and global-\texttt{AVI} blind-spot rescues across the 17 vetted cis-regulatory VUS.} (A) Signed disease-tissue and GM12878 LCL expression/chromatin deltas alongside unsigned TF, PolyA, and splicing magnitudes separating Tier~1A (\textit{BRCA1} PAS), Tier~1B (convergent \texttt{NRF1} promoters), and Tier~2 rescues. (B) Precomputed Atlas \texttt{AVI\_Phred} versus the empirical Phase~1 95\%-specificity threshold ($21.1$), highlighting major blind-spot rescues in \textit{HBA2} ($0.8$), \textit{APC} \texttt{c.-285G>C} ($11.9$), \textit{ANKRD26} ($13.0$), and \textit{RB1} ($14.2$).}
+\label{fig:heatmap}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{../figures/fig3_crown_jewel_tracks.pdf}
+\caption{\textbf{Live AlphaGenome~2 Reference vs.\ Alternate molecular track profiles across four flagship candidates in GM12878 LCL (\texttt{EFO:0002784}).} (A) \textit{BRCA1} \texttt{c.*1363A>T} collapses $(-)$-strand polyA+ RNA-seq upstream of the mutated \texttt{AATAAA} PAS ($0$\,kb) and induces abnormal $2.5$-kb transcriptional read-through past the MANE TES. (B) \textit{PTEN} \texttt{c.-1122C>T} abolishes the \texttt{NRF1} ChIP-seq peak and local DNase accessibility inside \texttt{EH38E2914737}. (C) \textit{APC} Prom1B \texttt{c.-278C>A} drives reciprocal \texttt{NRF1} loss and ectopic \texttt{YY1} ChIP-seq gain inside \texttt{EH38E3654283}. (D) \textit{MSH2} \texttt{c.-228C>T} collapses palindromic \texttt{NRF1} occupancy and $(+)$-strand CAGE initiation inside \texttt{EH38E3342607}.}
+\label{fig:tracks}
+\end{figure}
+
+\section{Limitations and Translational Safety}
+All predictions in this study represent \textbf{computational molecular hypotheses strictly for non-commercial experimental validation} (AlphaGenome Terms of Use: \url{https://alphagenome.google/terms}) and must never be used alone for clinical variant reclassification or patient management. Four technical caveats warrant explicit experimental controls: (i) episomal \texttt{pGL4.10} dual-luciferase assays measure autonomous promoter activity rather than native chromatin looping, so patient-derived blood/LCL ASE RT-qPCR (feasible for \textit{PTEN, RB1, BRCA1, MSH2, APC}, and \textit{HBA2} via GTEx~v10) or endogenous CRISPR prime editing provides vital orthogonal confirmation; (ii) the \textit{PTEN} core promoter is shared bidirectionally with \textit{KLLN}, so both orientations should be monitored; (iii) \textit{RB1} \texttt{c.-114A>G} was scored in GM12878 LCL ($64.37$\,TPM ubiquitous expression proxy) rather than retina because observed ocular ChIP-TF tracks are absent in AlphaGenome~2, motivating validation in retinoblastoma (\texttt{Y79}/\texttt{WERI-Rb1}) cells; and (iv) \textit{HBA2} shares near-identical proximal promoter sequence with \textit{HBA1}, requiring gene-fragment (gBlock) synthesis or nested PCR from a downstream \textit{HBA2}-unique anchor. All data snapshots, verification scripts, figures, and bench-ready gene dossiers are openly archived for deterministic offline reproduction via \texttt{./verify.sh}.
+
+\FloatBarrier
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

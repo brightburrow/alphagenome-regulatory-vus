@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Calibrated AlphaGenome 2 Prioritization of 17 Never-Assayed Non-Splicing Cis-Regulatory VUS Across 7 Dosage-Sensitive Clinical Genes"
+message: "If you use these modality-dissected calibration benchmarks, prioritized cis-regulatory variants, or bench-ready dual-luciferase/ASE validation specifications, please cite this repository."
+type: dataset
+authors:
+  - name: "BrightBurrow Labs"
+    website: "https://brightburrowlabs.com"
+    email: "research@brightburrowlabs.com"
+doi: "10.5281/zenodo.25672218"
+repository-code: "https://github.com/brightburrow/alphagenome-regulatory-vus"
+url: "https://brightburrowlabs.com"
+license: MIT
+date-released: "2026-12-26"
+version: "1.0.0"
+keywords:
+  - AlphaGenome
+  - cis-regulatory variants
+  - promoter VUS
+  - polyadenylation signal
+  - NRF1
+  - ClinVar VUS
+  - translational genomics
+  - dual-luciferase reporter assay

@@ -1,0 +1,17 @@
+{
+  "clinvar_grch38_total_snvs": 4297891,
+  "clinvar_genome_wide_utr_promoter_snvs": 106597,
+  "phase2_28genes_pure_regulatory_vus": 2822,
+  "excluded_coding_isoform_overlap": 32,
+  "phase2a_functional_regulatory_triage_excl_splicing": 249,
+  "phase2b_live_ag2_v2_scored": 133,
+  "phase2b_direction_concordant_nonsplicing_elites": 59,
+  "excluded_gnomad_v4_subpop_af_ge_1e4": 18,
+  "phase2c_ultrarare_gnomad_pass": 41,
+  "excluded_phase3_prior_art_and_mpra": 21,
+  "excluded_phase3_tissue_inconsistent_or_non_pas": 3,
+  "phase3_final_vetted_shortlist": 17,
+  "final_shortlist_genes": 7,
+  "final_shortlist_absent_in_gnomad_v4": 11,
+  "prospective_ldlr_mpra_blind_hits": "5/5 (100% significant loss in Kircher 2019 MPRA at p<1e-5: 4/5 severe -2.36 to -2.82 log2FC + 1/5 moderate -0.32 log2FC; all excluded from novel shortlist)"
+}

@@ -1,0 +1,12 @@
+# Scratch exploration scripts & intermediate caches (not part of release archive)
+scratch/
+.licenses/
+outreach_drafts/
+__pycache__/
+*.pyc
+.DS_Store
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out

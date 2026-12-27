@@ -1,0 +1,7 @@
+{
+  "gz_sha256": "7b4da8d74cd17ae08ea0d03d145b98116afdb540c48df309022e7392c58fe9b2",
+  "total_grch38_snvs": 4297891,
+  "extracted_utr_promoter_snvs": 106597,
+  "extracted_panel_deep_intergenic_snvs": 24409,
+  "clinvar_last_modified": "Mon, 21 Dec 2026 14:04:30 GMT"
+}
